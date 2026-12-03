@@ -1,0 +1,26 @@
+name: fonts-v2
+on:
+  push:
+    paths: ['.github/workflows/fonts2.yml']
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  fonts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install fonttools brotli
+          mkdir -p v2/fonts tmp
+          G=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -fsSL -o tmp/f.ttf "$G/fraunces/Fraunces%5BSOFT,WONK,opsz,wght%5D.ttf"
+          curl -fsSL -o tmp/fi.ttf "$G/fraunces/Fraunces-Italic%5BSOFT,WONK,opsz,wght%5D.ttf"
+          curl -fsSL -o tmp/g.ttf "$G/figtree/Figtree%5Bwght%5D.ttf"
+          U="U+0000-024F,U+2000-206F,U+20AC,U+2122"
+          pyftsubset tmp/f.ttf --unicodes="$U" --layout-features='*' --flavor=woff2 --output-file=v2/fonts/fraunces.woff2
+          pyftsubset tmp/fi.ttf --unicodes="$U" --layout-features='*' --flavor=woff2 --output-file=v2/fonts/fraunces-i.woff2
+          pyftsubset tmp/g.ttf --unicodes="$U" --layout-features='*' --flavor=woff2 --output-file=v2/fonts/figtree.woff2
+          ls -la v2/fonts
+          git config user.name github-actions; git config user.email actions@github.com
+          git add v2/fonts; git commit -m "Pisave za v2" && git push
