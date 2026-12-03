@@ -184,13 +184,33 @@ footer em{color:var(--gold-2)}
 footer a{color:#f3efe2}
 .fine{margin-top:2.2rem;padding-top:1.2rem;border-top:1px solid #34472f;font-size:.8rem;color:#8c9a84;display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 
+.res .cena{margin:-.2rem 0 .6rem;color:var(--ink-2)}
+.res .cena b{font-family:var(--serif);font-size:2.4rem;font-weight:400;color:var(--green)}
+.pak-g{display:grid;gap:1rem}
+@media (min-width:900px){.pak-g{grid-template-columns:repeat(3,1fr);align-items:stretch}}
+.pak{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.6rem;display:flex;flex-direction:column}
+.pak.on{border-color:var(--green);box-shadow:0 24px 50px -30px rgba(47,106,36,.45)}
+.pak .pc{margin:.5rem 0 1rem;color:var(--ink-2)}
+.pak .pc b{font-family:var(--serif);font-size:3rem;font-weight:400;color:var(--ink)}
+.pak ul{list-style:none;margin-bottom:1.4rem;flex:1}
+.pak li{padding:.45rem 0;border-bottom:1px solid var(--line);font-size:.95rem;display:flex;gap:.5rem}
+.pak li::before{content:"✓";color:var(--leaf);font-weight:700}
+.pak .btn{justify-content:center}
+.me-ph{padding:0;border:0;background:none;overflow:hidden}
+.me-ph img{width:100%;height:100%;object-fit:cover;mix-blend-mode:normal;margin:0}
+.vr-g{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+@media (min-width:760px){.vr-g{grid-template-columns:repeat(5,1fr)}}
+.vr{background:var(--paper);padding:1.5rem 1.3rem}
+.vr span{font-family:var(--serif);font-style:italic;color:var(--gold);font-size:1.4rem}
+.vr h3{font-size:1.6rem;margin:.5rem 0 .4rem}
+.vr p{font-size:.93rem;color:var(--ink-2)}
 .js .rv{opacity:0;transform:translateY(24px)}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<div class="pv"><b>Predogled</b> · pripravil Spletni Atelje za BLIZU · slike in besedila so pripravljeni iz vaših objav kot predlog, vse lahko spremenimo</div>
+<div class="pv"><b>Predogled</b> · pripravil Spletni Atelje za BLIZU · besedila, paketi in fotografija so vaši, vse lahko še prilagodimo</div>
 
 <header id="top">
   <div class="wrap nav">
@@ -199,6 +219,7 @@ footer a{color:#f3efe2}
       <li><a href="#komu">Komu</a></li>
       <li><a href="#ponudba">Kaj ponujamo</a></li>
       <li><a href="#potrebe">Vaše potrebe</a></li>
+      <li><a href="#paketi">Paketi</a></li>
       <li><a href="#kako">Kako deluje</a></li>
       <li><a href="#o-meni">O meni</a></li>
     </ul>
@@ -211,17 +232,17 @@ footer a{color:#f3efe2}
   <div class="wrap hero-g">
     <div>
       <span class="lbl rv">Osebna podpora družinam · Maribor in okolica</span>
-      <h1 class="rv">Ko ne morete biti vedno ob svojih najdražjih, <em>smo BLIZU.</em></h1>
-      <p class="lead rv">Uredimo opravke, prevoze in termine za vaše starše, vi pa imate eno kontaktno osebo in sprotno veste, kaj je bilo narejeno. Vodi diplomirani zdravstvenik z 9 leti izkušenj.</p>
+      <h1 class="rv">Ko sami ne morete biti ob svojih najbližjih, <em>smo mi BLIZU.</em></h1>
+      <p class="lead rv">Redni obiski, druženje in sprehod z vašimi starši, ena kontaktna oseba za vso družino in poročanje svojcem. Vodi Aljaž Markuš, dipl. zn., z 9 leti izkušenj v kardiološki intenzivni terapiji UKC Maribor.</p>
       <div class="cta rv">
         <a class="btn" href="#pogovor">Rezervirajte brezplačen uvodni pogovor <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6"/></svg></a>
         <a class="btn ghost" href="#potrebe">Kaj potrebuje vaša družina?</a>
       </div>
-      <div class="trio rv"><span>Ena kontaktna oseba</span><span>Manj organizacijskih skrbi</span><span>Več časa za družino</span></div>
+      <div class="trio rv"><span>Zaupanje</span><span>Bližina</span><span>Zanesljivost</span><span>Paketi od 69 € na mesec</span></div>
     </div>
     <div class="hero-m rv">
       <div class="ph"><img src="img/hero.webp" alt="Spremljevalka BLIZU in starejša gospa se nasmejani pogovarjata" width="670" height="350"></div>
-      <div class="note"><i class="d"></i><div><b>Mama je bila danes pri zdravniku.</b>Recept smo prevzeli v lekarni, naslednji pregled je 12. 1.<br><small>Obvestilo za svojce · 11:40</small></div></div>
+      <div class="note"><i class="d"></i><div><b>Poročilo po obisku pri mami</b>Pila sva kavo in šla na krajši sprehod do parka. Dobre volje je in vas lepo pozdravlja.<br><small>Torek · 11:05</small></div></div>
     </div>
   </div>
 </section>
@@ -268,29 +289,41 @@ footer a{color:#f3efe2}
           <div class="chip"><input type="radio" name="zk" id="zk3" value="za oba starša"><label for="zk3">Za oba starša</label></div>
           <div class="chip"><input type="radio" name="zk" id="zk4" value="za drugega sorodnika"><label for="zk4">Za drugega sorodnika</label></div>
         </div></div>
-        <div class="q rv"><h3>Pri čem bi potrebovali pomoč?</h3><div class="chips" id="potr">
-          <div class="chip"><input type="checkbox" id="p1" value="opravki in nakupi"><label for="p1">Opravki in nakupi</label></div>
-          <div class="chip"><input type="checkbox" id="p2" value="termini pri zdravniku"><label for="p2">Termini pri zdravniku</label></div>
-          <div class="chip"><input type="checkbox" id="p3" value="prevozi"><label for="p3">Prevozi</label></div>
-          <div class="chip"><input type="checkbox" id="p4" value="iskanje izvajalcev"><label for="p4">Iskanje izvajalcev</label></div>
-          <div class="chip"><input type="checkbox" id="p5" value="podpora na domu"><label for="p5">Podpora na domu</label></div>
-          <div class="chip"><input type="checkbox" id="p6" value="obveščanje svojcev"><label for="p6">Obveščanje svojcev</label></div>
-          <div class="chip"><input type="checkbox" id="p7" value="obiski in druženje"><label for="p7">Obiski in druženje</label></div>
+        <div class="q rv"><h3>Kaj bi vašim bližnjim najbolj koristilo?</h3><div class="chips" id="potr">
+          <div class="chip"><input type="checkbox" id="p1" value="druženje in pogovor" checked><label for="p1">Druženje in pogovor</label></div>
+          <div class="chip"><input type="checkbox" id="p2" value="spremstvo na sprehod"><label for="p2">Spremstvo na sprehod</label></div>
+          <div class="chip"><input type="checkbox" id="p3" value="opravki in nakupi"><label for="p3">Opravki in nakupi</label></div>
+          <div class="chip"><input type="checkbox" id="p4" value="termini in prevozi"><label for="p4">Termini in prevozi</label></div>
+          <div class="chip"><input type="checkbox" id="p5" value="iskanje zunanjih izvajalcev"><label for="p5">Iskanje izvajalcev</label></div>
+          <div class="chip"><input type="checkbox" id="p6" value="poročanje svojcem"><label for="p6">Poročanje svojcem</label></div>
         </div></div>
-        <div class="q rv"><h3>Kako pogosto?</h3><div class="chips" id="pog">
-          <div class="chip"><input type="radio" name="pg" id="g1" value="občasno"><label for="g1">Občasno, po potrebi</label></div>
-          <div class="chip"><input type="radio" name="pg" id="g2" value="enkrat na teden" checked><label for="g2">Enkrat na teden</label></div>
-          <div class="chip"><input type="radio" name="pg" id="g3" value="večkrat na teden"><label for="g3">Večkrat na teden</label></div>
+        <div class="q rv"><h3>Kako pogosto naj jih obiščemo?</h3><div class="chips" id="pog">
+          <div class="chip"><input type="radio" name="pg" id="g1" value="1"><label for="g1">Enkrat na teden</label></div>
+          <div class="chip"><input type="radio" name="pg" id="g2" value="2" checked><label for="g2">Dvakrat na teden</label></div>
+          <div class="chip"><input type="radio" name="pg" id="g3" value="3"><label for="g3">Trikrat na teden</label></div>
         </div></div>
       </div>
       <aside class="res rv" aria-live="polite">
         <span class="lbl">Predlog za vas</span>
-        <h3 id="paket">Tedenska podpora</h3>
-        <p id="opis">Ena kontaktna oseba, ki vsak teden uredi, kar je dogovorjeno, vi pa dobite kratko poročilo.</p>
-        <ul id="izbrano"><li class="empty">Označite, pri čem bi potrebovali pomoč.</li></ul>
-        <a class="btn" href="#pogovor" id="prenesi" style="width:100%;justify-content:center">Rezerviraj uvodni pogovor</a>
-        <small>Imena paketov in obseg so primer. Točen paket določimo skupaj na uvodnem pogovoru.</small>
+        <h3 id="paket">BLIZU Plus</h3>
+        <p class="cena"><b id="cena">149 €</b> / mesec</p>
+        <p id="opis">2× tedensko obisk po 60 minut, spremstvo na sprehod in tedensko poročanje svojcem.</p>
+        <ul id="izbrano"><li class="empty">Označite, kaj bi vašim bližnjim koristilo.</li></ul>
+        <a class="btn" href="#pogovor" style="width:100%;justify-content:center">Rezerviraj brezplačen uvodni pogovor</a>
+        <small>Paket skupaj potrdimo na uvodnem pogovoru.</small>
       </aside>
+    </div>
+  </div>
+</section>
+
+
+<section id="paketi">
+  <div class="wrap">
+    <div class="sh"><span class="lbl rv">Paketi</span><h2 class="rv">Izberete obseg, ki ustreza <em>vaši družini.</em></h2><p class="rv">Vsak paket vključuje osebno kontaktno osebo in obiske po 60 minut. Prvi korak je vedno brezplačen uvodni pogovor.</p></div>
+    <div class="pak-g">
+      <div class="pak rv"><span class="lbl">BLIZU Osnovni</span><p class="pc"><b>69 €</b> / mesec</p><ul><li><b>1× tedensko obisk po 60 minut</b></li><li>Druženje in pogovor</li><li>Osebna kontaktna oseba</li><li>Do 2 koordinacijska zahtevka mesečno</li><li>Mesečno poročanje svojcem</li></ul><a class="btn ghost" href="#pogovor">Izberi Osnovni</a></div>
+      <div class="pak on rv"><span class="lbl">BLIZU Plus</span><p class="pc"><b>149 €</b> / mesec</p><ul><li><b>2× tedensko obisk po 60 minut</b></li><li>Druženje in pogovor</li><li>Spremstvo na sprehod</li><li>Osebna kontaktna oseba</li><li>Do 5 koordinacijskih zahtevkov mesečno</li><li>Tedensko poročanje svojcem</li></ul><a class="btn" href="#pogovor">Izberi Plus</a></div>
+      <div class="pak rv"><span class="lbl">BLIZU Premium</span><p class="pc"><b>299 €</b> / mesec</p><ul><li><b>3× tedensko obisk po 60 minut</b></li><li>Druženje in pogovor</li><li>Spremstvo na sprehod</li><li>Osebna kontaktna oseba</li><li>Do 8 koordinacijskih zahtevkov mesečno</li><li>Poročanje po vsakem obisku</li><li>Prednostna obravnava v delovnem času</li></ul><a class="btn ghost" href="#pogovor">Izberi Premium</a></div>
     </div>
   </div>
 </section>
@@ -309,19 +342,33 @@ footer a{color:#f3efe2}
     </div>
     <div class="kor-m rv">
       <div class="ph"><img src="img/pogovor.webp" alt="Spremljevalka BLIZU si med pogovorom ob kavi zapisuje načrt" loading="lazy" width="530" height="410"></div>
-      <div class="msg"><div class="h"><span>BLIZU · tedensko poročilo</span><span>pet</span></div>Ta teden: <b>2 nakupa</b>, prevoz na kontrolo k zdravniku, nov termin za frizerja. Mama pozdravlja in pravi, da je kosilo iz dostave odlično.</div>
+      <div class="msg"><div class="h"><span>BLIZU · tedensko poročilo</span><span>pet</span></div>Ta teden: <b>2 obiska</b>, sprehod do parka in uskladitev termina pri zdravniku. Oče je dobre volje in že čaka na naslednji obisk.</div>
     </div>
   </div>
 </section>
 
 <section class="me" id="o-meni">
   <div class="wrap me-g">
-    <div class="me-ph rv"><div><img src="img/logo.webp" alt="">Tukaj bo vaša fotografija.<br>Ljudje pri takšni storitvi najprej želijo videti, komu zaupajo.</div></div>
+    <div class="me-ph rv"><img src="img/aljaz.webp" alt="Aljaž Markuš, dipl. zn., ustanovitelj BLIZU" loading="lazy" width="640" height="800"></div>
     <div>
-      <span class="lbl rv">O meni</span>
-      <blockquote class="rv">»Vsak si zasluži občutek, <em>da je nekdo BLIZU.«</em></blockquote>
-      <p class="rv">Sem diplomirani zdravstvenik z 9 leti izkušenj. Vsak dan vidim, kako težko je družinam, ki želijo poskrbeti za starše, pa jih služba, otroci ali razdalja držijo stran. BLIZU sem ustanovil, da imate vi eno osebo, na katero se lahko zanesete, vaši starši pa nekoga, ki jih pozna in ima čas zanje.</p>
-      <div class="facts rv"><div><b>9 let</b><span>izkušenj v zdravstveni negi</span></div><div><b>1</b><span>kontaktna oseba za vso družino</span></div><div><b>MB</b><span>Maribor in okolica</span></div></div>
+      <span class="lbl rv">Moja zgodba · Aljaž Markuš, dipl. zn.</span>
+      <blockquote class="rv">»Bližina ni vedno vprašanje razdalje, <em>temveč občutka, da je nekdo ob nas.«</em></blockquote>
+      <p class="rv">Že v osmem razredu sem vedel, da želim svoje življenje posvetiti delu z ljudmi. Po Fakulteti za zdravstvene vede v Mariboru sem devet let delal v kardiološki intenzivni terapiji UKC Maribor. Tam sem se naučil odgovornosti, potrpežljivosti in pomena pristnega človeškega odnosa.</p>
+      <p class="rv" style="margin-top:1rem">BLIZU je nastal, ker nam današnji tempo pogosto vzame čas za starše. Ne zato, ker nam ni mar, temveč ker ne zmoremo biti povsod. Moja želja je, da imajo vaši bližnji iskren pogovor, skupen sprehod in občutek, da niso sami, vi pa več miru.</p>
+      <div class="facts rv"><div><b>Dipl. zn.</b><span>diplomirani zdravstvenik</span></div><div><b>9 let</b><span>v kardiološki intenzivni terapiji</span></div><div><b>UKC MB</b><span>dosedanje klinične izkušnje</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="vrednote">
+  <div class="wrap">
+    <div class="sh"><span class="lbl rv">Vrednote</span><h2 class="rv">Na čem gradimo <em>BLIZU.</em></h2></div>
+    <div class="vr-g">
+      <div class="vr rv"><span>01</span><h3>Zaupanje</h3><p>Odgovoren, iskren in spoštljiv odnos do vsakega posameznika in njegove družine.</p></div>
+      <div class="vr rv"><span>02</span><h3>Bližina</h3><p>Pristna človeška prisotnost, toplina in čas, namenjen vašim bližnjim.</p></div>
+      <div class="vr rv"><span>03</span><h3>Zanesljivost</h3><p>Dogovorjeni obiski, doslednost in pregledno obveščanje svojcev.</p></div>
+      <div class="vr rv"><span>04</span><h3>Dostojanstvo</h3><p>Spoštovanje osebnosti, zasebnosti, želja in samostojnosti posameznika.</p></div>
+      <div class="vr rv"><span>05</span><h3>Strokovnost</h3><p>Odgovoren pristop, podprt z dolgoletnimi izkušnjami dela z ljudmi.</p></div>
     </div>
   </div>
 </section>
@@ -345,7 +392,7 @@ footer a{color:#f3efe2}
 <footer>
   <div class="wrap">
     <div class="ft">
-      <div><h3>Več miru za vas. <em>Več bližine za vaše.</em></h3><p>BLIZU · osebna podpora družinam · Maribor in okolica</p></div>
+      <div><h3>Več miru za vas. <em>Več bližine za vaše.</em></h3><p>BLIZU · osebna podpora družinam · Maribor in okolica<br>Aljaž Markuš, dipl. zn., ustanovitelj</p></div>
       <div><a href="mailto:podpora.blizu@gmail.com">podpora.blizu@gmail.com</a><br><a href="https://www.instagram.com/podpora_blizu/">Instagram @podpora_blizu</a></div>
     </div>
     <div class="fine"><span>© 2026 BLIZU</span><span>Predogled strani: Spletni Atelje · spletniatelje.si</span></div>
@@ -358,18 +405,18 @@ footer a{color:#f3efe2}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const hd=$('header');addEventListener('scroll',()=>hd.classList.toggle('on',scrollY>10),{passive:true});
 // predlog paketa
+const PK={1:['BLIZU Osnovni','69 €','1× tedensko obisk po 60 minut, druženje in pogovor ter mesečno poročanje svojcem.'],2:['BLIZU Plus','149 €','2× tedensko obisk po 60 minut, spremstvo na sprehod in tedensko poročanje svojcem.'],3:['BLIZU Premium','299 €','3× tedensko obisk po 60 minut, poročanje po vsakem obisku in prednostna obravnava.']};
 function izracun(){
-  const zk=$('input[name=zk]:checked').value, pg=$('input[name=pg]:checked').value;
+  const zk=$('input[name=zk]:checked').value;
+  let n=+$('input[name=pg]:checked').value;
   const p=$$('#potr input:checked').map(i=>i.value);
-  let ime,opis;
-  if(pg==='občasno'&&p.length<=2){ime='Občasna podpora';opis='Pokličete, ko je potrebno: opravek, prevoz ali termin. Brez stalnega dogovora.'}
-  else if(pg==='večkrat na teden'||p.length>=5||p.includes('podpora na domu')){ime='Celostna podpora';opis='Večkrat na teden, ena kontaktna oseba koordinira vse, tudi pomoč na domu in obiske, vi pa dobivate sprotna obvestila.'}
-  else{ime='Tedenska podpora';opis='Ena kontaktna oseba, ki vsak teden uredi, kar je dogovorjeno, vi pa dobite kratko poročilo.'}
-  $('#paket').textContent=ime;$('#opis').textContent=opis;
-  $('#izbrano').innerHTML=p.length?[`Podpora ${zk}, ${pg}`,...p.map(x=>x[0].toUpperCase()+x.slice(1))].map(x=>`<li>${x}</li>`).join(''):'<li class="empty">Označite, pri čem bi potrebovali pomoč.</li>';
-  $('#sp').value=p.length?`Iščem podporo ${zk}, ${pg}. Potrebujemo: ${p.join(', ')}. Predlog: ${ime}.`:$('#sp').value;
+  if(n===1&&(p.includes('spremstvo na sprehod')||p.length>=4))n=2;
+  const [ime,cena,opis]=PK[n];
+  $('#paket').textContent=ime;$('#cena').textContent=cena;$('#opis').textContent=opis;
+  $('#izbrano').innerHTML=p.length?[`Podpora ${zk}, ${n}× na teden`,...p.map(x=>x[0].toUpperCase()+x.slice(1))].map(x=>`<li>${x}</li>`).join(''):'<li class="empty">Označite, kaj bi vašim bližnjim koristilo.</li>';
+  $('#sp').value=p.length?`Iščem podporo ${zk}, ${n}× na teden. Pomembno nam je: ${p.join(', ')}. Zanima me paket ${ime} (${cena}/mesec).`:$('#sp').value;
 }
-$$('#potrebe input').forEach(i=>i.addEventListener('change',izracun));
+$$('#potrebe input').forEach(i=>i.addEventListener('change',izracun));izracun();
 $('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value;
   const body=`Ime: ${v('ime')}\nTelefon: ${v('tel')}\nKraj: ${v('kraj')}\nKdaj poklicati: ${v('kdaj')}\n\n${v('sp')}`;
   location.href='mailto:podpora.blizu@gmail.com?subject='+encodeURIComponent('Uvodni pogovor BLIZU')+'&body='+encodeURIComponent(body)});
