@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BLIZU – osebna podpora družinam v Mariboru in okolici</title>
+<meta name="description" content="Redni obiski, pogovor in sprehod z vašimi starši ter poročilo svojcem. Vodi Aljaž Markuš, dipl. zn. Paketi od 69 € na mesec.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f1f4ee">
+<link rel="icon" href="../img/ikona.png">
+<style>
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces.woff2) format("woff2");font-weight:300 700;font-style:normal;font-display:swap}
+@font-face{font-family:"Fraunces";src:url(fonts/fraunces-i.woff2) format("woff2");font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:300 800;font-display:swap}
+:root{
+  --bg:#f1f4ee;--white:#fff;--sage:#dce6d3;--sage-2:#e9efe3;
+  --ink:#17251a;--ink-2:#4a5a4b;--ink-3:#7e8c7d;--moss:#2f6a24;--honey:#e2b23c;--honey-d:#c99a24;
+  --line:rgba(23,37,26,.1);--line-2:rgba(23,37,26,.18);
+  --serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,sans-serif;
+  --spring:cubic-bezier(.34,1.56,.64,1);--expo:cubic-bezier(.16,1,.3,1);
+  --gut:clamp(18px,5vw,64px)
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{background:var(--bg);color:var(--ink);font:400 clamp(1rem,.97rem + .18vw,1.09rem)/1.65 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2.5px solid var(--moss);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;font-variation-settings:"SOFT" 100,"WONK" 0;letter-spacing:-.02em;line-height:1.04}
+h2{font-size:clamp(2.1rem,1.4rem + 3vw,3.6rem);max-width:17ch}
+.intro{color:var(--ink-2);font-size:1.12rem;max-width:36rem;margin-top:1.1rem}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font:600 1.02rem/1 var(--sans);text-decoration:none;padding:1.05rem 1.6rem;border-radius:14px;border:0;cursor:pointer;transition:transform .45s var(--spring),background .2s,box-shadow .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98);transition-duration:.1s}
+.btn-cta{background:var(--honey);color:var(--ink);box-shadow:0 10px 30px -12px rgba(201,154,36,.7)}
+.btn-cta:hover{background:#e8bd4f}
+.btn-soft{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.btn-soft:hover{background:var(--white)}
+.lnk{font-weight:600;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:5px;padding:.6rem .2rem}
+.lnk:hover{text-decoration-color:var(--moss)}
+.calm{display:block;font-size:.88rem;color:var(--ink-3);margin-top:.7rem}
+
+.pv{background:var(--ink);color:#dfe7da;font-size:.8rem;text-align:center;padding:.5rem 1rem}
+.pv strong{color:var(--honey);font-weight:600}
+
+/* plavajoča navigacija */
+.nav{position:sticky;top:14px;z-index:50;margin:14px auto 0;width:min(1120px,calc(100% - 28px));display:flex;align-items:center;gap:1.5rem;padding:.55rem .6rem .55rem 1.2rem;border-radius:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 30px -18px rgba(23,37,26,.35)}
+.nav img{height:40px;width:auto;mix-blend-mode:multiply}
+.nav ul{display:flex;gap:1.6rem;list-style:none;margin-left:auto;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--ink-2)}
+.nav ul a:hover{color:var(--ink)}
+.nav .btn{padding:.8rem 1.1rem;font-size:.93rem}
+@media (max-width:880px){.nav ul{display:none}.nav .btn{margin-left:auto}}
+
+/* hero */
+.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(4rem,7vw,6rem)}
+.hero-g{display:grid;gap:clamp(2.5rem,5vw,4.5rem);align-items:center}
+@media (min-width:980px){.hero-g{grid-template-columns:1.08fr .92fr}}
+.hero h1{font-size:clamp(2.6rem,1.6rem + 3.8vw,4.7rem);font-weight:380;max-width:15ch}
+.hero .intro{font-size:clamp(1.08rem,1rem + .4vw,1.3rem);margin-top:1.4rem}
+.hero .acts{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem;align-items:center}
+.who{display:flex;align-items:center;gap:.9rem;margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid var(--line);max-width:30rem}
+.who img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.who p{font-size:.95rem;line-height:1.4;color:var(--ink-2)}
+.who b{color:var(--ink);font-weight:600}
+
+.stage{position:relative;padding:0 0 3.5rem}
+.stage .ph{border-radius:32px;overflow:hidden;aspect-ratio:1/1.02}
+.stage .ph img{width:100%;height:100%;object-fit:cover;object-position:38% 40%}
+.thread{position:absolute;right:clamp(-10px,-1.5vw,0px);bottom:0;width:min(330px,86%);display:grid;gap:.5rem}
+.thread .head{display:flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--ink-2);background:rgba(255,255,255,.85);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:14px;padding:.5rem .7rem;width:max-content}
+.thread .head img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:50% 18%}
+.bub{background:var(--white);border-radius:18px 18px 18px 6px;padding:.75rem 1rem;font-size:.95rem;line-height:1.42;box-shadow:0 14px 34px -20px rgba(23,37,26,.45)}
+.bub small{display:block;color:var(--ink-3);font-size:.72rem;margin-top:.25rem}
+.typing{display:inline-flex;gap:4px;padding:.85rem 1rem;width:max-content}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink-3);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@media (max-width:560px){.stage{padding:0}.stage .ph{aspect-ratio:4/3.6}.thread{position:relative;right:auto;bottom:auto;width:auto;margin:-3.5rem 12px 0}}
+
+section{padding:clamp(4.5rem,9vw,8rem) 0}
+
+/* zakaj */
+.why{background:var(--white);border-radius:40px;margin:0 clamp(8px,1.5vw,20px)}
+.why-g{display:grid;gap:clamp(2rem,5vw,5rem);align-items:center}
+@media (min-width:900px){.why-g{grid-template-columns:.95fr 1.05fr}}
+.why-ph{border-radius:28px;overflow:hidden;aspect-ratio:1/1}
+.why-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.why p.big{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-size:clamp(1.35rem,1.1rem + 1vw,1.85rem);line-height:1.35;margin-top:1.4rem;color:var(--ink)}
+.why p+p{margin-top:1.1rem;color:var(--ink-2);max-width:34rem}
+
+/* obisk */
+.visit-g{display:grid;gap:clamp(2rem,4vw,4rem)}
+@media (min-width:980px){.visit-g{grid-template-columns:.8fr 1.2fr;align-items:start}}
+.tl{list-style:none;position:relative}
+.tl::before{content:"";position:absolute;left:4.6rem;top:.6rem;bottom:.6rem;width:2px;background:var(--sage)}
+.tl li{display:grid;grid-template-columns:3.6rem 2rem 1fr;align-items:start;padding:1rem 0}
+.tl time{font-family:var(--serif);font-size:1.05rem;color:var(--moss);padding-top:.1rem}
+.tl .pt{width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--moss);margin:.35rem 0 0 .4rem;position:relative;z-index:1}
+.tl b{display:block;font-weight:600;font-size:1.05rem}
+.tl p{color:var(--ink-2);font-size:.98rem}
+.tl .tag{display:inline-block;font-size:.76rem;font-weight:600;color:var(--moss);background:var(--sage-2);border-radius:999px;padding:.1rem .55rem;margin-left:.4rem;vertical-align:2px}
+
+/* aljaž */
+.me{background:var(--ink);color:#e6ece2;border-radius:40px;margin:0 clamp(8px,1.5vw,20px)}
+.me-g{display:grid;gap:clamp(2rem,5vw,5rem);align-items:center}
+@media (min-width:900px){.me-g{grid-template-columns:.75fr 1.25fr}}
+.me-ph{border-radius:28px;overflow:hidden;aspect-ratio:4/5;max-width:420px}
+.me-ph img{width:100%;height:100%;object-fit:cover}
+.me blockquote{font-family:var(--serif);font-variation-settings:"SOFT" 100;font-weight:350;font-size:clamp(1.9rem,1.3rem + 2.4vw,3.1rem);line-height:1.12;color:#fff}
+.me .sig{margin-top:1.2rem;color:#b8c4b3;font-size:.95rem}
+.me .sig b{color:#fff;font-weight:600}
+.me .story{margin-top:1.8rem;color:#c9d3c4;max-width:38rem}
+.me .story p+p{margin-top:1rem}
+.cred{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.8rem}
+.cred span{font-size:.88rem;border:1px solid rgba(255,255,255,.16);border-radius:999px;padding:.4rem .85rem;color:#e6ece2}
+.vals{display:grid;gap:1.4rem 2.5rem;margin-top:clamp(3rem,6vw,5rem);padding-top:clamp(2rem,4vw,3rem);border-top:1px solid rgba(255,255,255,.12)}
+@media (min-width:700px){.vals{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1050px){.vals{grid-template-columns:repeat(5,1fr)}}
+.vals h3{font-size:1.6rem;color:#fff;margin-bottom:.35rem}
+.vals p{font-size:.93rem;color:#aebaa9}
+
+/* paketi */
+.pk-g{display:grid;gap:clamp(2rem,4vw,3.5rem);margin-top:clamp(2rem,4vw,3rem)}
+@media (min-width:980px){.pk-g{grid-template-columns:1fr 1fr;align-items:center}}
+.seg{display:inline-grid;grid-template-columns:repeat(3,1fr);background:var(--white);border-radius:18px;padding:6px;gap:4px;box-shadow:inset 0 0 0 1px var(--line);width:100%;max-width:520px}
+.seg button{font:600 .98rem/1.2 var(--sans);color:var(--ink-2);background:transparent;border:0;border-radius:13px;padding:.85rem .5rem;cursor:pointer;transition:background .3s var(--expo),color .2s}
+.seg button small{display:block;font-weight:400;font-size:.8rem;color:var(--ink-3);margin-top:.15rem}
+.seg button[aria-checked=true]{background:var(--ink);color:#fff}
+.seg button[aria-checked=true] small{color:#b8c4b3}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:clamp(6px,1vw,12px);margin-top:2rem;max-width:520px}
+.day{aspect-ratio:1/1.25;border-radius:16px;background:var(--white);box-shadow:inset 0 0 0 1px var(--line);display:grid;place-items:center;align-content:center;gap:.35rem;font-size:.82rem;color:var(--ink-3);transition:background .45s var(--expo),color .3s,transform .5s var(--spring)}
+.day i{width:10px;height:10px;border-radius:50%;background:var(--sage);transition:background .3s,transform .5s var(--spring)}
+.day.on{background:var(--moss);color:#fff;transform:translateY(-4px)}
+.day.on i{background:var(--honey);transform:scale(1.25)}
+.wk-note{font-size:.88rem;color:var(--ink-3);margin-top:.9rem}
+.plan{background:var(--white);border-radius:28px;padding:clamp(1.6rem,3vw,2.4rem);box-shadow:0 30px 60px -40px rgba(23,37,26,.4)}
+.plan h3{font-size:2rem}
+.price{display:flex;align-items:baseline;gap:.5rem;margin:.6rem 0 .4rem}
+.price b{font-family:var(--serif);font-weight:400;font-size:clamp(3.4rem,2.6rem + 3vw,4.6rem);line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.price span{color:var(--ink-3)}
+.plan .sub{color:var(--ink-2)}
+.plan ul{list-style:none;margin:1.4rem 0 1.6rem}
+.plan li{display:flex;gap:.7rem;padding:.55rem 0;border-top:1px solid var(--line);font-size:.98rem}
+.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:.2rem;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.5L13 6.5' fill='none' stroke='%232f6a24' stroke-width='2'/%3E%3C/svg%3E")}
+.plan li.new{animation:pop .5s var(--spring)}
+@keyframes pop{from{opacity:0;transform:translateX(-6px)}}
+.plan .btn{width:100%}
+
+/* začetek */
+.steps{display:grid;gap:1rem;margin-top:clamp(2rem,4vw,3rem);counter-reset:k}
+@media (min-width:860px){.steps{grid-template-columns:repeat(3,1fr)}}
+.step{counter-increment:k;background:var(--white);border-radius:24px;padding:1.6rem}
+.step::before{content:counter(k);display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--sage);color:var(--moss);font-weight:700;margin-bottom:1rem}
+.step h3{font-size:1.45rem;margin-bottom:.4rem}
+.step p{color:var(--ink-2);font-size:.98rem}
+
+/* vprašanja */
+.faq{max-width:780px;margin-top:2rem}
+.faq details{border-top:1px solid var(--line-2)}
+.faq details:last-child{border-bottom:1px solid var(--line-2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;padding:1.25rem 0;font-weight:600;font-size:1.06rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--serif);font-size:1.6rem;line-height:1;color:var(--moss);transition:transform .4s var(--spring)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--ink-2);padding:0 0 1.3rem;max-width:62ch}
+
+/* obrazec */
+.book{background:var(--sage);border-radius:40px;margin:0 clamp(8px,1.5vw,20px) clamp(8px,1.5vw,20px)}
+.book-g{display:grid;gap:clamp(2rem,4vw,4rem);align-items:start}
+@media (min-width:940px){.book-g{grid-template-columns:.9fr 1.1fr}}
+form{background:var(--white);border-radius:28px;padding:clamp(1.4rem,3vw,2.2rem);display:grid;gap:1rem;grid-template-columns:1fr 1fr}
+.f{display:grid;gap:.35rem}
+.f.full{grid-column:1/-1}
+@media (max-width:560px){.f{grid-column:1/-1}}
+.f label{font-size:.88rem;font-weight:600;color:var(--ink-2)}
+input,select,textarea{font:inherit;font-size:1rem;padding:.85rem .95rem;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);width:100%;transition:border-color .2s,background .2s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--moss);background:#fff}
+textarea{min-height:96px;resize:vertical}
+form .btn{grid-column:1/-1}
+form .calm{grid-column:1/-1;text-align:center;margin-top:-.2rem}
+.contact{margin-top:2rem;display:grid;gap:.4rem;font-size:.98rem}
+.contact a{color:var(--ink);font-weight:600;text-decoration-color:var(--line-2);text-underline-offset:4px}
+
+footer{padding:2.4rem 0 6rem;font-size:.88rem;color:var(--ink-3)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
+
+/* lepljiv gumb na telefonu */
+.dock{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;display:none;align-items:center;gap:.8rem;background:rgba(23,37,26,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-radius:18px;padding:.6rem .6rem .6rem 1rem;transform:translateY(140%);transition:transform .6s var(--spring)}
+.dock p{font-size:.85rem;line-height:1.3;flex:1}
+.dock p b{display:block;font-size:.95rem}
+.dock .btn{padding:.8rem 1rem;font-size:.92rem}
+.dock.show{transform:none}
+@media (max-width:760px){.dock{display:flex}}
+
+/* uvodna koreografija */
+.ld{opacity:0;transform:translateY(16px)}
+.go .ld{animation:up .9s var(--expo) forwards}
+.go .ld:nth-child(2){animation-delay:.12s}.go .ld:nth-child(3){animation-delay:.24s}.go .ld:nth-child(4){animation-delay:.36s}.go .ld:nth-child(5){animation-delay:.48s}
+.go .stage .ph{animation:zoom 1.4s var(--expo) both}
+@keyframes up{to{opacity:1;transform:none}}
+@keyframes zoom{from{opacity:0;transform:scale(1.04)}}
+.msg-in{opacity:0;transform:translateY(10px) scale(.97);transform-origin:left bottom;transition:opacity .5s var(--expo),transform .6s var(--spring)}
+.msg-in.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.ld,.msg-in{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="pv"><strong>Predogled v2</strong> – druga oblikovna različica strani za BLIZU, pripravil Spletni Atelje</div>
+
+<nav class="nav" aria-label="Glavna navigacija">
+  <a href="#top" aria-label="BLIZU, na vrh"><img src="../img/logo.webp" alt="BLIZU, osebna podpora družinam"></a>
+  <ul>
+    <li><a href="#obisk">Kako poteka obisk</a></li>
+    <li><a href="#aljaz">Kdo sem</a></li>
+    <li><a href="#paketi">Paketi</a></li>
+    <li><a href="#vprasanja">Vprašanja</a></li>
+  </ul>
+  <a class="btn btn-cta" href="#pogovor">Uvodni pogovor</a>
+</nav>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap hero-g">
+    <div>
+      <h1 class="ld">Ko sami ne morete biti ob svojih najbližjih, smo mi BLIZU.</h1>
+      <p class="intro ld">Redni obiski, pogovor in sprehod z vašimi starši v Mariboru in okolici. Vi pa po obisku izveste, kako so.</p>
+      <div class="acts ld">
+        <a class="btn btn-cta" href="#pogovor">Rezerviraj brezplačen uvodni pogovor</a>
+        <a class="lnk" href="#paketi">Poglejte pakete od 69 € na mesec</a>
+      </div>
+      <span class="calm ld">Pogovor traja okoli 20 minut in vas ne obvezuje k ničemur.</span>
+      <div class="who ld">
+        <img src="../img/aljaz.webp" alt="">
+        <p><b>Aljaž Markuš, dipl. zn.</b><br>9 let v kardiološki intenzivni terapiji UKC Maribor, zdaj ustanovitelj BLIZU</p>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="ph"><img src="../img/hero.webp" alt="Spremljevalka in starejša gospa se med obiskom nasmejani pogovarjata" width="893" height="467"></div>
+      <div class="thread" aria-label="Primer poročila svojcem po obisku">
+        <div class="head msg-in"><img src="../img/aljaz.webp" alt="">Aljaž, BLIZU</div>
+        <div class="bub msg-in">Dober dan! Pri mami sem bil danes od 10. do 11. ure.</div>
+        <div class="bub msg-in">Spila sva kavo in šla na sprehod do parka. Dobre volje je in vas lepo pozdravlja.<small>Torek, 11.05</small></div>
+        <div class="bub typing msg-in" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap why-g">
+    <div class="why-ph"><img src="../img/druzina.webp" alt="Starejša gospa v objemu svojih otrok" loading="lazy"></div>
+    <div>
+      <h2>Ne zato, ker vam ni mar.</h2>
+      <p class="big">Današnji tempo nam pogosto vzame čas za starše. Služba, otroci in razdalja vas držijo stran, čeprav bi radi bili zraven.</p>
+      <p>BLIZU je nastal za takšne družine. Vaši bližnji dobijo iskren pogovor, skupen sprehod in občutek, da niso sami. Vi dobite eno osebo, ki jih pozna, in mir, ker veste, kako so.</p>
+    </div>
+  </div>
+</section>
+
+<section id="obisk">
+  <div class="wrap visit-g">
+    <div>
+      <h2>Tako lahko izgleda ena ura obiska.</h2>
+      <p class="intro">Vsak obisk traja 60 minut. Vsebino prilagodimo vašim bližnjim, njihovim željam in dnevu.</p>
+    </div>
+    <ol class="tl">
+      <li><time>0 min</time><span class="pt"></span><div><b>Prihod in pozdrav</b><p>Pogledam, kako je, in se usedeva za mizo.</p></div></li>
+      <li><time>5 min</time><span class="pt"></span><div><b>Druženje in pogovor</b><p>Kava, spomini, novice iz tedna. Čas, ki je namenjen samo njim.</p></div></li>
+      <li><time>30 min</time><span class="pt"></span><div><b>Sprehod<span class="tag">Plus in Premium</span></b><p>Krajši sprehod v spremstvu, do parka ali okoli bloka.</p></div></li>
+      <li><time>50 min</time><span class="pt"></span><div><b>Koordinacija po dogovoru</b><p>Uskladim termin, opravek ali zunanjega izvajalca, za katerega ste prosili.</p></div></li>
+      <li><time>60 min</time><span class="pt"></span><div><b>Poročilo svojcem</b><p>Kratko sporočilo, kako je bilo. Pogostost je odvisna od paketa.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="me" id="aljaz">
+  <div class="wrap">
+    <div class="me-g">
+      <div class="me-ph"><img src="../img/aljaz.webp" alt="Aljaž Markuš, dipl. zn., ustanovitelj BLIZU" loading="lazy" width="640" height="800"></div>
+      <div>
+        <blockquote>»Bližina ni vedno vprašanje razdalje, temveč občutka, da je nekdo ob nas.«</blockquote>
+        <p class="sig"><b>Aljaž Markuš</b>, diplomirani zdravstvenik in ustanovitelj BLIZU</p>
+        <div class="story">
+          <p>Že v osmem razredu sem vedel, da želim svoje življenje posvetiti delu z ljudmi. Po Fakulteti za zdravstvene vede v Mariboru sem devet let delal v kardiološki intenzivni terapiji UKC Maribor.</p>
+          <p>Tam sem se naučil odgovornosti, potrpežljivosti in tega, kako veliko pomeni pristen človeški odnos. To prinašam k vsakemu obisku.</p>
+        </div>
+        <div class="cred"><span>Dipl. zn.</span><span>9 let intenzivne terapije</span><span>UKC Maribor</span><span>Osebni pristop</span></div>
+      </div>
+    </div>
+    <div class="vals">
+      <div><h3>Zaupanje</h3><p>Odgovoren, iskren in spoštljiv odnos do vsakega posameznika in njegove družine.</p></div>
+      <div><h3>Bližina</h3><p>Pristna človeška prisotnost, toplina in čas, namenjen vašim bližnjim.</p></div>
+      <div><h3>Zanesljivost</h3><p>Dogovorjeni obiski, doslednost in pregledno obveščanje svojcev.</p></div>
+      <div><h3>Dostojanstvo</h3><p>Spoštovanje osebnosti, zasebnosti, želja in samostojnosti.</p></div>
+      <div><h3>Strokovnost</h3><p>Odgovoren pristop, podprt z dolgoletnimi izkušnjami dela z ljudmi.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="paketi">
+  <div class="wrap">
+    <h2>Kako pogosto naj jih obiščemo?</h2>
+    <p class="intro">Izberite, kolikokrat na teden. Vsak paket vključuje obiske po 60 minut in osebno kontaktno osebo.</p>
+    <div class="pk-g">
+      <div>
+        <div class="seg" role="radiogroup" aria-label="Pogostost obiskov">
+          <button type="button" role="radio" aria-checked="false" data-p="0">1× na teden<small>Osnovni</small></button>
+          <button type="button" role="radio" aria-checked="true" data-p="1">2× na teden<small>Plus</small></button>
+          <button type="button" role="radio" aria-checked="false" data-p="2">3× na teden<small>Premium</small></button>
+        </div>
+        <div class="week" aria-hidden="true">
+          <div class="day"><i></i>pon</div><div class="day"><i></i>tor</div><div class="day"><i></i>sre</div><div class="day"><i></i>čet</div><div class="day"><i></i>pet</div><div class="day"><i></i>sob</div><div class="day"><i></i>ned</div>
+        </div>
+        <p class="wk-note">Primer razporeda. Dneve obiskov dogovorimo skupaj.</p>
+      </div>
+      <div class="plan" aria-live="polite">
+        <h3 id="pk-ime">BLIZU Plus</h3>
+        <div class="price"><b id="pk-cena">149 €</b><span>na mesec</span></div>
+        <p class="sub" id="pk-sub">Za tiste, ki si želijo pogostejše družbe in gibanja.</p>
+        <ul id="pk-list"></ul>
+        <a class="btn btn-cta" href="#pogovor" id="pk-cta">Želim BLIZU Plus</a>
+        <span class="calm">Paket skupaj potrdimo na uvodnem pogovoru.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="zacetek" style="padding-top:0">
+  <div class="wrap">
+    <h2>Začnemo s pogovorom, ne s pogodbo.</h2>
+    <div class="steps">
+      <div class="step"><h3>Uvodni pogovor</h3><p>Spoznamo vas, vaše bližnje in vaše potrebe. Brezplačno in brez obveznosti.</p></div>
+      <div class="step"><h3>Skupen načrt</h3><p>Določimo želje, dneve obiskov in paket, ki vam najbolj ustreza.</p></div>
+      <div class="step"><h3>Prvi obisk</h3><p>Pridem, se spoznava, vi pa dobite prvo poročilo, kako je bilo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="vprasanja" style="padding-top:0">
+  <div class="wrap">
+    <h2>Pogosta vprašanja</h2>
+    <div class="faq">
+      <details><summary>Kje deluje BLIZU?</summary><p>V Mariboru in okolici. Če živijo vaši bližnji malo dlje, nam pišite, pa preverimo, ali lahko pridemo.</p></details>
+      <details><summary>Kaj je koordinacijski zahtevek?</summary><p>Opravek, ki ga uredim namesto vas: uskladim termin, poiščem zunanjega izvajalca ali organiziram prevoz oziroma dostavo. Število zahtevkov na mesec je odvisno od paketa.</p></details>
+      <details><summary>Kako izvem, kako je bilo na obisku?</summary><p>Po dogovorjenem obisku dobite kratko poročilo. Pri paketu Osnovni enkrat mesečno, pri Plus enkrat tedensko, pri Premium po vsakem obisku.</p></details>
+      <details><summary>Kaj, če naši bližnji potrebujejo kaj drugega?</summary><p>Povejte na uvodnem pogovoru. Skupaj pogledamo, kaj lahko uredimo v okviru paketa in kje vam lahko pomagamo poiskati druge izvajalce.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="pogovor">
+  <div class="wrap book-g">
+    <div>
+      <h2>Pogovoriva se, kaj bi vam pomagalo.</h2>
+      <p class="intro">Pustite ime in telefon, pokličem vas v dogovorjenem času. Pogovor traja okoli 20 minut.</p>
+      <div class="contact">
+        <a href="mailto:podpora.blizu@gmail.com">podpora.blizu@gmail.com</a>
+        <a href="https://www.instagram.com/podpora_blizu/">Instagram @podpora_blizu</a>
+      </div>
+    </div>
+    <form id="form">
+      <div class="f"><label for="ime">Ime in priimek</label><input id="ime" required autocomplete="name"></div>
+      <div class="f"><label for="tel">Telefon</label><input id="tel" type="tel" required autocomplete="tel"></div>
+      <div class="f"><label for="paket">Paket, ki vas zanima</label><select id="paket"><option>Še ne vem</option><option>BLIZU Osnovni, 69 €</option><option selected>BLIZU Plus, 149 €</option><option>BLIZU Premium, 299 €</option></select></div>
+      <div class="f"><label for="kdaj">Kdaj vas pokličem?</label><select id="kdaj"><option>Dopoldne</option><option>Popoldne</option><option>Zvečer</option></select></div>
+      <div class="f full"><label for="sp">Na kratko o vaših bližnjih (neobvezno)</label><textarea id="sp" placeholder="Npr. mama živi sama v Rušah, rada se pogovarja in hodi na sprehode."></textarea></div>
+      <button class="btn btn-cta" type="submit">Rezerviraj brezplačen uvodni pogovor</button>
+      <span class="calm">V predogledu obrazec odpre vaš e-poštni program. Na pravi strani pride sporočilo naravnost k vam.</span>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 BLIZU, osebna podpora družinam, Maribor in okolica</span><span>Predogled strani: Spletni Atelje, spletniatelje.si</span></div></footer>
+
+<div class="dock" id="dock"><p><b>Brezplačen uvodni pogovor</b>20 minut, brez obveznosti</p><a class="btn btn-cta" href="#pogovor">Rezerviraj</a></div>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+// ena orkestrirana uvodna sekvenca
+requestAnimationFrame(()=>document.body.classList.add('go'));
+const msgs=$$('.thread .msg-in');
+msgs.forEach((m,i)=>setTimeout(()=>m.classList.add('on'),RM?0:900+i*(i>1?1100:700)));
+// paketi
+const P=[
+ {ime:'BLIZU Osnovni',cena:69,sub:'Za tiste, ki želijo reden stik in nekoga, ki jih pozna.',dni:[1],li:['1× tedensko obisk po 60 minut','Druženje in pogovor','Osebna kontaktna oseba','Do 2 koordinacijska zahtevka mesečno','Mesečno poročanje svojcem']},
+ {ime:'BLIZU Plus',cena:149,sub:'Za tiste, ki si želijo pogostejše družbe in gibanja.',dni:[0,3],li:['2× tedensko obisk po 60 minut','Druženje in pogovor','Spremstvo na sprehod','Osebna kontaktna oseba','Do 5 koordinacijskih zahtevkov mesečno','Tedensko poročanje svojcem']},
+ {ime:'BLIZU Premium',cena:299,sub:'Za največ bližine in sprotno obveščenost družine.',dni:[0,2,4],li:['3× tedensko obisk po 60 minut','Druženje in pogovor','Spremstvo na sprehod','Osebna kontaktna oseba','Do 8 koordinacijskih zahtevkov mesečno','Poročanje po vsakem obisku','Prednostna obravnava v delovnem času']}
+];
+let cur=1;
+function count(el,from,to){if(RM||from===to){el.textContent=to+' €';return}const t0=performance.now(),d=600;const f=t=>{const p=Math.min((t-t0)/d,1),e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e)+' €';if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function show(i,first){
+  const p=P[i],prev=P[cur];
+  $$('.seg button').forEach((b,j)=>b.setAttribute('aria-checked',j===i));
+  $$('.day').forEach((d,j)=>d.classList.toggle('on',p.dni.includes(j)));
+  $('#pk-ime').textContent=p.ime;$('#pk-sub').textContent=p.sub;
+  count($('#pk-cena'),first?p.cena:prev.cena,p.cena);
+  $('#pk-list').innerHTML=p.li.map(x=>`<li class="${first?'':'new'}">${x}</li>`).join('');
+  $('#pk-cta').textContent='Želim '+p.ime;
+  cur=i;
+}
+$$('.seg button').forEach(b=>{
+  b.addEventListener('click',()=>show(+b.dataset.p));
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:2))%3;show(n);$$('.seg button')[n].focus()}});
+});
+show(1,true);
+$('#pk-cta').addEventListener('click',()=>{$('#paket').selectedIndex=cur+1});
+// lepljiv gumb na telefonu
+const dock=$('#dock'),hero=$('.hero'),book=$('#pogovor');
+new IntersectionObserver(es=>es.forEach(e=>{if(e.target===hero)dock.dataset.h=e.isIntersecting?1:0;if(e.target===book)dock.dataset.b=e.isIntersecting?1:0;dock.classList.toggle('show',dock.dataset.h==='0'&&dock.dataset.b!=='1')}),{threshold:0}).observe(hero);
+new IntersectionObserver(es=>es.forEach(e=>{dock.dataset.b=e.isIntersecting?1:0;dock.classList.toggle('show',dock.dataset.h==='0'&&dock.dataset.b!=='1')})).observe(book);
+// obrazec
+$('#form').addEventListener('submit',e=>{e.preventDefault();const v=id=>$('#'+id).value;
+  const body=`Ime: ${v('ime')}\nTelefon: ${v('tel')}\nPaket: ${v('paket')}\nKdaj poklicati: ${v('kdaj')}\n\n${v('sp')}`;
+  location.href='mailto:podpora.blizu@gmail.com?subject='+encodeURIComponent('Uvodni pogovor BLIZU')+'&body='+encodeURIComponent(body)});
+</script>
+</body>
+</html>
