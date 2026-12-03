@@ -49,6 +49,9 @@ h2{font-size:clamp(2.1rem,1.4rem + 3vw,3.6rem);max-width:17ch}
 .nav{position:sticky;top:14px;z-index:50;margin:14px auto 0;width:min(1120px,calc(100% - 28px));display:flex;align-items:center;gap:1.5rem;padding:.55rem .6rem .55rem 1.2rem;border-radius:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.8);box-shadow:0 8px 30px -18px rgba(23,37,26,.35)}
 .nav>a:first-child{text-decoration:none}
 .brand-logo{height:58px;width:auto;display:block}
+.gold{display:inline-block;font-weight:520;font-variation-settings:"SOFT" 100,"WONK" 0,"opsz" 144;letter-spacing:.01em;background:linear-gradient(100deg,#a8781a 0%,#d9a93a 30%,#f2d27a 48%,#d9a93a 62%,#b5841f 100%);background-size:220% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.04em}
+.go .gold{animation:sheen 2.4s var(--expo) .6s both}
+@keyframes sheen{from{background-position:0 0}to{background-position:100% 0}}
 .wm-logo{display:block;width:clamp(210px,21vw,300px);height:auto;margin-top:.3em}
 .go .wm-logo{animation:grow 1s var(--spring) .45s both}
 .ft-logo{height:72px;width:auto}
@@ -244,7 +247,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-bet
 <section class="hero">
   <div class="wrap hero-g">
     <div>
-      <h1 class="ld">Ko sami ne morete biti ob svojih najbližjih, smo mi <img class="wm-logo" src="../img/blizu-logo.webp" alt="BLIZU, osebna podpora družinam" width="400" height="290"></h1>
+      <h1 class="ld">Ko sami ne morete biti ob svojih najbližjih, smo mi <span class="gold">BLIZU.</span></h1>
       <p class="intro ld">Redni obiski, pogovor in sprehod z vašimi starši v Mariboru in okolici. Vi pa po obisku izveste, kako so.</p>
       <div class="acts ld">
         <a class="btn btn-cta" href="#pogovor">Rezerviraj brezplačen uvodni pogovor</a>
