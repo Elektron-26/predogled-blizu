@@ -1,0 +1,53 @@
+name: Slike in pisave
+on:
+  push:
+    paths: ['.github/workflows/slike.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  slike:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pisave in GSAP
+        run: |
+          mkdir -p fonts js img
+          R=https://raw.githubusercontent.com/Elektron-26/predogled-prjanezovih/main
+          for f in iserif iserif-ext iserif-i iserif-i-ext isans isans-ext; do curl -fsSL "$R/fonts/$f.woff2" -o "fonts/$f.woff2"; done
+          for f in gsap.min.js ScrollTrigger.min.js; do curl -fsSL "$R/js/$f" -o "js/$f"; done
+          ls -la fonts js
+      - name: Slike z Instagrama
+        run: |
+          pip install pillow >/dev/null
+          cat > /tmp/s.py <<'PY'
+          import urllib.request, io
+          from PIL import Image
+          U = {
+           'p1': 'https://instagram.flju2-4.fna.fbcdn.net/v/t51.82787-15/941391611_17875566807669910_143503790388347766_n.webp?_nc_cat=103&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzMxOTUxOTU2NzE2NjYyNQ%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=PehlT3R0RVUQ7kNvwFw0X4i&_nc_oc=Adq7U6IUVd7DL7qjeeixsLf6oGZcsd3yUswkUQF0BGstTTigJ_75NRRPTn2b70WP7as&_nc_zt=23&_nc_ht=instagram.flju2-4.fna&_nc_gid=Jl94NaU1RaGXQ-GmPoT4Rw&_nc_ss=7b7a8&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQVn5wAjO1teofFSw88LmSPwqmWtUIJ5OwdS4F69jEJPhw&oe=6B16E503',
+           'p2': 'https://instagram.flju2-4.fna.fbcdn.net/v/t51.82787-15/938914719_17875572831669910_2958151603890030004_n.webp?_nc_cat=109&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzMzMTIwOTQwMjgyNDExNg%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=EQouq_ljyBEQ7kNvwET601Y&_nc_oc=Adp72LhS-Di-efpi7Gnjh0sRPi2FZIWqwaIZHI-GqXnaVaX2YngWFA3yWS0E9jzu06k&_nc_zt=23&_nc_ht=instagram.flju2-4.fna&_nc_gid=Jl94NaU1RaGXQ-GmPoT4Rw&_nc_ss=7b7a8&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQWlFRInF0fArRHnJoUkIfHcaOBdoyAKPO4m4BbLmGRpOg&oe=6B16EE27',
+           'p3': 'https://instagram.flju2-4.fna.fbcdn.net/v/t51.82787-15/943300640_17875572267669910_5409645264144128557_n.webp?_nc_cat=104&_nc_map=urlgen_bucketless&ig_cache_key=NDA0MzMzMDE1MzE3NjQ2MjUyMA%3D%3D.3-ccb7-5&ccb=7-5&_nc_sid=58cdad&efg=eyJ2ZW5jb2RlX3RhZyI6IkZFRUQueHBpZHMuMTQ0MC5zZHIucmVndWxhcl9waG90by5DMyJ9&_nc_ohc=fatua7cxiccQ7kNvwFsR6ta&_nc_oc=AdqOGSW0ghlGonUVVaqaoSJTOnRJ67ISUUT6cl_XRUY_oGLmOHLB2N2uzrC_v8FXJJ8&_nc_zt=23&_nc_ht=instagram.flju2-4.fna&_nc_gid=Jl94NaU1RaGXQ-GmPoT4Rw&_nc_ss=7b7a8&_nc_ct=RQosPBUIFQIlBAAAAA&oh=00_AQUoCEnLeT2LXYFqPsf9EMyD8xP9kQ_m2dgKvFO3bsr21g&oe=6B170D8B',
+          }
+          im = {}
+          for k, u in U.items():
+              r = urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': 'Mozilla/5.0'}), timeout=60)
+              im[k] = Image.open(io.BytesIO(r.read())).convert('RGB')
+              print(k, im[k].size)
+          def c(k, box):
+              s = im[k].width / 1440
+              return im[k].crop(tuple(round(v * s) for v in box))
+          c('p1', (547, 0, 1440, 467)).save('img/hero.webp', quality=86, method=6)
+          c('p1', (107, 17, 540, 257)).save('img/logo.webp', quality=90)
+          c('p1', (247, 17, 407, 137)).resize((96, 72)).save('img/ikona.png')
+          c('p2', (0, 420, 707, 967)).save('img/pogovor.webp', quality=86, method=6)
+          c('p3', (0, 407, 747, 960)).save('img/druzina.webp', quality=86, method=6)
+          PY
+          python3 /tmp/s.py
+          ls -la img
+      - name: Commit
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add fonts js img
+          git diff --cached --quiet || git commit -m "Slike in pisave"
+          git push
