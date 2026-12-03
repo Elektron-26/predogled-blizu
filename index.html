@@ -130,6 +130,7 @@ section{padding:clamp(4rem,8vw,7.5rem) 0}
 .res ul{list-style:none;margin:1rem 0 1.4rem;border-top:1px solid var(--line)}
 .res li{padding:.55rem 0;border-bottom:1px solid var(--line);font-size:.93rem;display:flex;gap:.5rem}
 .res li::before{content:"✓";color:var(--leaf);font-weight:700}
+.res li.empty::before{content:none}
 .res .empty{color:var(--ink-3);font-style:italic;padding:.8rem 0}
 .res small{display:block;color:var(--ink-3);font-size:.8rem;margin-top:.9rem}
 
@@ -145,10 +146,10 @@ section{padding:clamp(4rem,8vw,7.5rem) 0}
 .kor-m{position:relative}
 .kor-m .ph{border-radius:6px;overflow:hidden;aspect-ratio:1/1}
 .kor-m .ph img{width:100%;height:100%;object-fit:cover}
-.msg{position:absolute;right:clamp(-20px,-1.5vw,-6px);top:12%;width:min(290px,80%);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1rem;box-shadow:0 24px 50px -28px rgba(30,48,28,.5);font-size:.86rem;line-height:1.45}
+.msg{position:absolute;left:clamp(-28px,-2vw,-8px);bottom:-26px;width:min(290px,80%);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1rem;box-shadow:0 24px 50px -28px rgba(30,48,28,.5);font-size:.86rem;line-height:1.45}
 .msg .h{display:flex;justify-content:space-between;color:var(--ink-3);font-size:.75rem;margin-bottom:.4rem}
 .msg b{color:var(--green)}
-@media (max-width:600px){.msg{right:10px}}
+@media (max-width:600px){.msg{left:10px;right:10px;width:auto}}
 
 /* o meni */
 .me{background:var(--paper-2)}
